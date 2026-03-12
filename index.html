@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Surprise pour Youssef</title>
+  <style>
+    body {
+      background: linear-gradient(to right, #ff9a9e, #fad0c4);
+      font-family: 'Arial', sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+      text-align: center;
+    }
+
+    h1 {
+      color: #fff;
+      text-shadow: 0 0 10px #ff6f91, 0 0 20px #ff6f91;
+    }
+
+    .button-container {
+      margin-top: 30px;
+    }
+
+    button {
+      padding: 15px 30px;
+      margin: 10px;
+      font-size: 18px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    #yes {
+      background-color: #ff6f91;
+      color: white;
+      box-shadow: 0 0 10px #ff6f91;
+    }
+
+    #no {
+      background-color: #f0f0f0;
+      color: #333;
+      position: relative;
+    }
+
+    #no:hover {
+      transform: translateX(100px);
+    }
+
+    .secret {
+      margin-top: 40px;
+      font-size: 28px;
+      color: #fff;
+      opacity: 0;
+      transition: opacity 1s ease;
+      text-shadow: 0 0 10px #ff6f91, 0 0 20px #ff6f91, 0 0 30px #fff;
+    }
+
+    .secret.show {
+      opacity: 1;
+      animation: glow 1.5s infinite alternate;
+    }
+
+    @keyframes glow {
+      0% { text-shadow: 0 0 10px #ff6f91, 0 0 20px #ff6f91; }
+      50% { text-shadow: 0 0 20px #ff6f91, 0 0 30px #fff; }
+      100% { text-shadow: 0 0 10px #ff6f91, 0 0 20px #ff6f91; }
+    }
+  </style>
+</head>
+<body>
+  <h1>Bonjour Youssef ! Rita veut te dire un secret 💖</h1>
+  <div class="button-container">
+    <button id="yes">Oui</button>
+    <button id="no">Non</button>
+  </div>
+  <div class="secret" id="secretMessage">Youssef, Rita t'aime tellement ❤️✨</div>
+
+  <script>
+    const yesButton = document.getElementById('yes');
+    const noButton = document.getElementById('no');
+    const secret = document.getElementById('secretMessage');
+
+    // Bouton "Oui" affiche le message
+    yesButton.addEventListener('click', () => {
+      secret.classList.add('show');
+    });
+
+    // Bouton "Non" fuit de façon aléatoire pour forcer à cliquer "Oui"
+    noButton.addEventListener('mouseover', () => {
+      const x = Math.random() * (window.innerWidth - noButton.offsetWidth);
+      const y = Math.random() * (window.innerHeight - noButton.offsetHeight);
+      noButton.style.position = 'absolute';
+      noButton.style.left = `${x}px`;
+      noButton.style.top = `${y}px`;
+    });
+  </script>
+</body>
+</html>
